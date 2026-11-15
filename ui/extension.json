@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "extensionId": "org.fleet.labelbridge",
+  "pages": [
+    {
+      "id": "labelbridge",
+      "title": "Label Bridge",
+      "route": "/ext/org.fleet.labelbridge/labelbridge"
+    }
+  ],
+  "actions": [
+    {
+      "id": "scan-now",
+      "label": "Scan now",
+      "target": "global",
+      "primary": true
+    },
+    {
+      "id": "show-status",
+      "label": "Show pair status",
+      "target": "global"
+    },
+    {
+      "id": "list-log",
+      "label": "Show log",
+      "target": "global"
+    },
+    {
+      "id": "clear-log",
+      "label": "Clear log",
+      "target": "global",
+      "confirm": true,
+      "danger": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "labelbridge",
+      "title": "Label Bridge",
+      "placement": "settings"
+    }
+  ],
+  "forms": [
+    {
+      "id": "labelsync-settings",
+      "title": "Label Bridge — pairs and direction",
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Enabled (auto poll)",
+          "kind": "boolean"
+        },
+        {
+          "name": "intervalSec",
+          "label": "Poll interval (seconds)",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "kind": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "primaryToOthers",
+              "label": "Primary → others"
+            },
+            {
+              "value": "bidirectional",
+              "label": "Bidirectional"
+            }
+          ]
+        },
+        {
+          "name": "primaryClientId",
+          "label": "Primary client ID",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "name": "pairsText",
+          "label": "Label pairs",
+          "kind": "textarea",
+          "required": true,
+          "help": "One per line: from->to; prefix ! to disable.",
+          "rows": 8
+        }
+      ],
+      "loadMethod": "ext.labelbridge.getSettings",
+      "submitMethod": "ext.labelbridge.saveSettings",
+      "description": "Keep labels aligned across registered torrent clients."
+    }
+  ]
+}
