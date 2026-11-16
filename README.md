@@ -12,16 +12,58 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.labelbridge</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Label Bridge — pairs and direction
+
+Keep labels aligned across registered torrent clients.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Poll interval (seconds) (`intervalSec`) | number | yes | — |
+| Direction (`direction`) | select | yes | — |
+| Primary client ID (`primaryClientId`) | text | yes | — |
+| Label pairs (`pairsText`) | textarea | yes | One per line: from->to; prefix ! to disable. |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Scan now | Primary; Target: `global` |
+| Show pair status | Target: `global` |
+| Show log | Target: `global` |
+| Clear log | Destructive; Asks for confirmation; Target: `global` |
+
+### Additional UI
+
+**Pairs** (textarea) use one mapping per line:
+
+```text
+fromClientId -> toClientId
+```
+
+Optional flags per pair may appear in status (for example Transmission skip). Direction `primaryToOthers` pushes labels from the primary client; `bidirectional` syncs both ways. Status and recent conflicts/errors are shown on the Configure page after Scan.
+
+<!-- fleet-config:end -->
 
 ## Install
 
