@@ -1,33 +1,33 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.labelbridge",
   "pages": [
     {
       "id": "labelbridge",
-      "title": "Label Bridge",
+      "title": "pages.labelbridge.title",
       "route": "/ext/org.fleet.labelbridge/labelbridge"
     }
   ],
   "actions": [
     {
       "id": "scan-now",
-      "label": "Scan now",
+      "label": "actions.scan-now.label",
       "target": "global",
       "primary": true
     },
     {
       "id": "show-status",
-      "label": "Show pair status",
+      "label": "actions.show-status.label",
       "target": "global"
     },
     {
       "id": "list-log",
-      "label": "Show log",
+      "label": "actions.list-log.label",
       "target": "global"
     },
     {
       "id": "clear-log",
-      "label": "Clear log",
+      "label": "actions.clear-log.label",
       "target": "global",
       "confirm": true,
       "danger": true
@@ -36,60 +36,60 @@
   "panels": [
     {
       "id": "labelbridge",
-      "title": "Label Bridge",
+      "title": "panels.labelbridge.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "labelsync-settings",
-      "title": "Label Bridge — pairs and direction",
+      "title": "forms.labelsync-settings.title",
       "fields": [
         {
           "name": "enabled",
-          "label": "Enabled (auto poll)",
+          "label": "forms.labelsync-settings.fields.enabled.label",
           "kind": "boolean"
         },
         {
           "name": "intervalSec",
-          "label": "Poll interval (seconds)",
+          "label": "forms.labelsync-settings.fields.intervalSec.label",
           "kind": "number",
           "required": true
         },
         {
           "name": "direction",
-          "label": "Direction",
+          "label": "forms.labelsync-settings.fields.direction.label",
           "kind": "select",
           "required": true,
           "options": [
             {
               "value": "primaryToOthers",
-              "label": "Primary → others"
+              "label": "forms.labelsync-settings.fields.direction.options.primaryToOthers"
             },
             {
               "value": "bidirectional",
-              "label": "Bidirectional"
+              "label": "forms.labelsync-settings.fields.direction.options.bidirectional"
             }
           ]
         },
         {
           "name": "primaryClientId",
-          "label": "Primary client ID",
+          "label": "forms.labelsync-settings.fields.primaryClientId.label",
           "kind": "text",
           "required": true
         },
         {
           "name": "pairsText",
-          "label": "Label pairs",
+          "label": "forms.labelsync-settings.fields.pairsText.label",
           "kind": "textarea",
           "required": true,
-          "help": "One per line: from->to; prefix ! to disable.",
+          "help": "forms.labelsync-settings.fields.pairsText.help",
           "rows": 8
         }
       ],
       "loadMethod": "ext.labelbridge.getSettings",
       "submitMethod": "ext.labelbridge.saveSettings",
-      "description": "Keep labels aligned across registered torrent clients."
+      "description": "forms.labelsync-settings.description"
     }
   ]
 }
